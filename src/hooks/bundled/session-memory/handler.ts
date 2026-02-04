@@ -23,8 +23,11 @@ import { resolveHookConfig } from "../../config.js";
  * - <file>...</file> tags (may contain binary audio/image data)
  * - Base64 image data patterns
  * - Long sequences of non-printable characters
+ *
+ * @param text - The text to sanitize, or null/undefined
+ * @returns The sanitized text, or the original null/undefined if input was nullish
  */
-export function sanitizeForMemory(text: string): string {
+export function sanitizeForMemory<T extends string | null | undefined>(text: T): T {
   if (!text) {
     return text;
   }
