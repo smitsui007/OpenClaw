@@ -616,6 +616,7 @@ export function listSessionsFromStore(params: {
               subject,
               groupChannel,
               space,
+              topicName: entry?.topicName,
               id,
               key,
             })
